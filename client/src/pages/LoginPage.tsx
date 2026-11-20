@@ -28,7 +28,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-900">
-      <form onSubmit={submit} className="bg-white rounded-xl shadow-lg p-8 w-full max-w-sm space-y-4">
+      <form onSubmit={submit} className="bg-white rounded-xl shadow-lg p-6 sm:p-8 w-full max-w-sm mx-4 space-y-4">
         <h1 className="text-xl font-bold text-center">
           {mode === 'login' ? 'Вход' : 'Регистрация'}
         </h1>

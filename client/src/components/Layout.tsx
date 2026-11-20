@@ -6,11 +6,11 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col">
       <header className="bg-slate-900 text-white">
-        <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-          <NavLink to="/" className="font-bold text-lg">
+        <div className="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <NavLink to="/" className="font-bold text-base sm:text-lg">
             Веб-разработка · ЭУП
           </NavLink>
-          <nav className="flex items-center gap-4 text-sm">
+          <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <NavLink to="/theory" className={({ isActive }) => (isActive ? 'text-sky-400' : 'hover:text-sky-300')}>
               Теория
             </NavLink>
@@ -32,7 +32,7 @@ export default function Layout() {
                     Админка
                   </NavLink>
                 )}
-                <span className="text-slate-400">
+                <span className="hidden sm:inline text-slate-400">
                   {user.login} ({user.role === 'admin' ? 'админ' : 'ученик'})
                 </span>
                 <button onClick={logout} className="px-2 py-1 bg-slate-700 rounded hover:bg-slate-600">

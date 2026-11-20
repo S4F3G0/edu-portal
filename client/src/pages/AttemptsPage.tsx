@@ -28,8 +28,8 @@ export default function AttemptsPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Мои попытки</h1>
-      <div className="bg-white rounded-xl shadow overflow-hidden">
-        <table className="w-full text-sm">
+      <div className="bg-white rounded-xl shadow overflow-x-auto">
+        <table className="w-full min-w-max text-sm">
           <thead className="bg-slate-50 text-left">
             <tr>
               <th className="px-4 py-2">Дата</th>

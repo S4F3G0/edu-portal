@@ -251,7 +251,7 @@ function MaterialsTab({
     <div className="space-y-4">
       <div className="bg-white rounded-xl shadow p-5 space-y-3">
         <h2 className="font-semibold">{editingId ? 'Редактирование материала' : 'Новый материал'}</h2>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <select
             className="border rounded px-3 py-2"
             value={form.section_id}
@@ -307,8 +307,8 @@ function MaterialsTab({
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow overflow-hidden">
-        <table className="w-full text-sm">
+      <div className="bg-white rounded-xl shadow overflow-x-auto">
+        <table className="w-full min-w-max text-sm">
           <thead className="bg-slate-50 text-left">
             <tr>
               <th className="px-4 py-2">Глава</th>
@@ -433,7 +433,7 @@ function TestsTab({
     <div className="space-y-4">
       <div className="bg-white rounded-xl shadow p-5 space-y-3">
         <h2 className="font-semibold">Новый тест</h2>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <select
             className="border rounded px-3 py-2"
             value={newTest.section_id}
@@ -464,8 +464,8 @@ function TestsTab({
         </button>
       </div>
 
-      <div className="bg-white rounded-xl shadow overflow-hidden">
-        <table className="w-full text-sm">
+      <div className="bg-white rounded-xl shadow overflow-x-auto">
+        <table className="w-full min-w-max text-sm">
           <thead className="bg-slate-50 text-left">
             <tr>
               <th className="px-4 py-2">Глава</th>
@@ -536,7 +536,7 @@ function TestEditor({
     <div className="space-y-4">
       <div className="bg-white rounded-xl shadow p-5 space-y-3">
         <h2 className="font-semibold">Настройки теста</h2>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <select
             className="border rounded px-3 py-2"
             value={test.section_id}
@@ -665,8 +665,8 @@ function AttemptsTab() {
   if (!attempts) return <div className="text-slate-500">Загрузка…</div>
 
   return (
-    <div className="bg-white rounded-xl shadow overflow-hidden">
-      <table className="w-full text-sm">
+    <div className="bg-white rounded-xl shadow overflow-x-auto">
+      <table className="w-full min-w-max text-sm">
         <thead className="bg-slate-50 text-left">
           <tr>
             <th className="px-4 py-2">Дата</th>

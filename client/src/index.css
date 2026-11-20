@@ -4,3 +4,17 @@
 body {
   @apply bg-slate-100 text-slate-900;
 }
+
+.prose {
+  overflow-wrap: break-word;
+}
+
+.prose pre {
+  overflow-x: auto;
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
