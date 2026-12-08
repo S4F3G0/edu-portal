@@ -15,9 +15,9 @@ export default function AttemptsPage() {
 
   if (!user)
     return (
-      <div className="bg-white rounded-xl shadow p-8 text-center space-y-3">
+      <div className="card p-8 text-center space-y-3">
         <p className="text-slate-600">История попыток доступна после входа.</p>
-        <Link to="/login" className="inline-block px-4 py-2 bg-sky-600 text-white rounded hover:bg-sky-700">
+        <Link to="/login" className="btn-primary">
           Войти
         </Link>
       </div>
@@ -27,8 +27,8 @@ export default function AttemptsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Мои попытки</h1>
-      <div className="bg-white rounded-xl shadow overflow-x-auto">
+      <h1 className="page-title">Мои попытки</h1>
+      <div className="card overflow-x-auto">
         <table className="w-full min-w-max text-sm">
           <thead className="bg-slate-50 text-left">
             <tr>
@@ -50,7 +50,7 @@ export default function AttemptsPage() {
                 </td>
                 <td className="px-4 py-2">
                   <span
-                    className={`px-2 py-0.5 rounded text-xs font-semibold ${
+                    className={`chip ${
                       a.percent >= 60
                         ? 'bg-emerald-100 text-emerald-800'
                         : a.percent >= 30

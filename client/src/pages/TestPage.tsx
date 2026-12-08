@@ -50,26 +50,30 @@ export default function TestPage() {
   if (result) {
     return (
       <div className="space-y-4">
-        <div className="bg-white rounded-xl shadow p-6 text-center">
-          <h1 className="text-2xl font-bold">Результат теста</h1>
-          <p className="text-5xl font-bold mt-2 text-sky-700">
+        <div className="card p-6 sm:p-8 text-center">
+          <h1 className="page-title">Результат теста</h1>
+          <p
+            className={`text-5xl font-bold mt-3 ${
+              result.percent >= 60 ? 'text-emerald-600' : result.percent >= 30 ? 'text-amber-600' : 'text-red-600'
+            }`}
+          >
             {result.percent}
             <span className="text-2xl">%</span>
           </p>
           <p className="text-slate-500 mt-1">
             Правильных ответов: {result.score} из {result.total}
           </p>
-          <div className="mt-4 flex gap-3 justify-center">
+          <div className="mt-5 flex gap-3 justify-center">
             <button
               onClick={() => {
                 setResult(null)
                 setAnswers({})
               }}
-              className="px-4 py-2 bg-sky-600 text-white rounded hover:bg-sky-700"
+              className="btn-primary"
             >
               Пройти ещё раз
             </button>
-            <Link to="/" className="px-4 py-2 bg-slate-200 rounded hover:bg-slate-300">
+            <Link to="/" className="btn-ghost">
               На главную
             </Link>
           </div>
@@ -79,7 +83,7 @@ export default function TestPage() {
           {result.details.map((d, i) => (
             <div
               key={d.questionId}
-              className={`bg-white rounded-xl shadow p-5 border-l-4 ${
+              className={`card p-5 border-l-4 ${
                 d.correct ? 'border-emerald-500' : 'border-red-500'
               }`}
             >
@@ -120,30 +124,36 @@ export default function TestPage() {
   return (
     <div className="space-y-4">
       <Link to="/" className="text-sm text-sky-700 hover:underline">← На главную</Link>
-      <h1 className="text-2xl font-bold">{data.test.title}</h1>
+      <h1 className="page-title">{data.test.title}</h1>
       <p className="text-sm text-slate-500">
         {data.questions.length} вопросов. Тест будет проверен сразу после отправки — балл и разбор ошибок
         отобразятся на экране.
       </p>
 
       {data.questions.map((q, qi) => (
-        <div key={q.id} className="bg-white rounded-xl shadow p-5">
+        <div key={q.id} className="card p-5">
           <p className="font-medium">
             {qi + 1}. {q.text}
-            {q.type === 'multiple' && <span className="text-xs text-slate-400 ml-2">(несколько ответов)</span>}
+            {q.type === 'multiple' && <span className="chip bg-slate-100 text-slate-600 ml-2">несколько ответов</span>}
           </p>
-          <div className="mt-3 space-y-2">
+          <div className="mt-3 space-y-1.5">
             {q.answers.map((a) => {
               const checked = (answers[q.id] ?? []).includes(a.id)
               return (
-                <label key={a.id} className="flex items-center gap-2 cursor-pointer">
+                <label
+                  key={a.id}
+                  className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 cursor-pointer transition-colors ${
+                    checked ? 'border-sky-400 bg-sky-50' : 'border-transparent hover:bg-slate-50'
+                  }`}
+                >
                   <input
                     type={q.type === 'multiple' ? 'checkbox' : 'radio'}
                     name={`q-${q.id}`}
                     checked={checked}
                     onChange={() => toggle(q.id, a.id, q.type === 'multiple')}
+                    className="accent-sky-600"
                   />
-                  <span>{a.text}</span>
+                  <span className="text-sm">{a.text}</span>
                 </label>
               )
             })}
@@ -151,11 +161,11 @@ export default function TestPage() {
         </div>
       ))}
 
-      {error && <p className="text-red-600">{error}</p>}
+      {error && <p className="text-red-600 text-sm">{error}</p>}
       <button
         onClick={submit}
         disabled={busy || data.questions.length === 0}
-        className="px-6 py-2.5 bg-emerald-600 text-white rounded-lg font-medium hover:bg-emerald-700 disabled:opacity-50"
+        className="btn-emerald px-6 py-2.5"
       >
         {busy ? 'Проверка…' : 'Завершить тест'}
       </button>

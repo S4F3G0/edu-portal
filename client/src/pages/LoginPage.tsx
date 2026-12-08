@@ -27,20 +27,29 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-900">
-      <form onSubmit={submit} className="bg-white rounded-xl shadow-lg p-6 sm:p-8 w-full max-w-sm mx-4 space-y-4">
-        <h1 className="text-xl font-bold text-center">
-          {mode === 'login' ? 'Вход' : 'Регистрация'}
-        </h1>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-sky-900 p-4">
+      <form
+        onSubmit={submit}
+        className="card w-full max-w-sm p-6 sm:p-8 space-y-4 shadow-xl"
+      >
+        <div className="text-center space-y-1">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-600 text-white font-extrabold text-lg">
+            &lt;/&gt;
+          </div>
+          <h1 className="text-xl font-bold">
+            {mode === 'login' ? 'Вход' : 'Регистрация'}
+          </h1>
+          <p className="text-sm text-slate-500">ЭУП «Веб-разработка»</p>
+        </div>
         <input
-          className="w-full border rounded px-3 py-2"
+          className="input"
           placeholder="Логин"
           value={loginVal}
           onChange={(e) => setLoginVal(e.target.value)}
           required
         />
         <input
-          className="w-full border rounded px-3 py-2"
+          className="input"
           placeholder="Пароль"
           type="password"
           value={password}
@@ -48,10 +57,7 @@ export default function LoginPage() {
           required
         />
         {error && <p className="text-red-600 text-sm">{error}</p>}
-        <button
-          disabled={busy}
-          className="w-full bg-sky-600 text-white rounded py-2 font-medium hover:bg-sky-700 disabled:opacity-50"
-        >
+        <button disabled={busy} className="btn-primary w-full py-2.5">
           {mode === 'login' ? 'Войти' : 'Создать аккаунт'}
         </button>
         <button

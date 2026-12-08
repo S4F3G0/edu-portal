@@ -24,7 +24,7 @@ export default function TypePage({ kind }: { kind: Kind }) {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">{TITLES[kind]}</h1>
+      <h1 className="page-title">{TITLES[kind]}</h1>
       {sections.map((s) => {
         const items =
           kind === 'tests'
@@ -33,19 +33,19 @@ export default function TypePage({ kind }: { kind: Kind }) {
                 .filter((m) => m.section_id === s.id && m.type === kind)
                 .sort((a, b) => a.order_num - b.order_num)
         if (items.length === 0) return null
+        const accent =
+          kind === 'tests' ? 'text-amber-700 hover:bg-amber-50' : kind === 'theory' ? 'text-sky-700 hover:bg-sky-50' : 'text-emerald-700 hover:bg-emerald-50'
         return (
-          <div key={s.id} className="bg-white rounded-xl shadow p-5">
+          <div key={s.id} className="card p-5">
             <h2 className="font-semibold">{s.title}</h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3 space-y-1.5">
               {items.map((item: any) => (
                 <li key={item.id}>
                   <Link
                     to={kind === 'tests' ? `/tests/${item.id}` : `/materials/${item.id}`}
-                    className={`hover:underline ${
-                      kind === 'tests' ? 'text-amber-700' : kind === 'theory' ? 'text-sky-700' : 'text-emerald-700'
-                    }`}
+                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium transition-colors ${accent}`}
                   >
-                    {kind === 'tests' ? 'Контрольная: ' : kind === 'theory' ? 'Теория: ' : 'Практика: '}
+                    <span className="text-slate-400">›</span>
                     {item.title}
                   </Link>
                 </li>

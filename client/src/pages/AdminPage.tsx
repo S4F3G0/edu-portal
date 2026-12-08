@@ -48,7 +48,7 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Админ-панель</h1>
+      <h1 className="page-title">Админ-панель</h1>
       <div className="flex gap-2">
         {(
           [
@@ -61,9 +61,7 @@ export default function AdminPage() {
           <button
             key={key}
             onClick={() => setTab(key)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium ${
-              tab === key ? 'bg-sky-600 text-white' : 'bg-white text-slate-700 hover:bg-slate-200'
-            }`}
+            className={`btn ${tab === key ? 'bg-sky-600 text-white hover:bg-sky-700' : 'bg-white text-slate-700 ring-1 ring-slate-200 hover:bg-slate-50'}`}
           >
             {label}
           </button>
@@ -131,16 +129,16 @@ function SectionsTab({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-xl shadow p-5 space-y-3">
+      <div className="card p-5 space-y-3">
         <h2 className="font-semibold">Новый раздел</h2>
         <input
-          className="w-full border rounded px-3 py-2"
+          className="input"
           placeholder="Название главы"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
         />
         <input
-          className="w-full border rounded px-3 py-2"
+          className="input"
           placeholder="Описание"
           value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })}
@@ -149,42 +147,42 @@ function SectionsTab({
           <label className="text-sm text-slate-600">Порядок:</label>
           <input
             type="number"
-            className="w-24 border rounded px-2 py-1"
+            className="input input-sm w-24!"
             value={form.order_num}
             onChange={(e) => setForm({ ...form, order_num: Number(e.target.value) })}
           />
-          <button onClick={create} className="px-4 py-1.5 bg-sky-600 text-white rounded hover:bg-sky-700">
+          <button onClick={create} className="btn-primary">
             Добавить
           </button>
         </div>
       </div>
 
       {items.map((s) => (
-        <div key={s.id} className="bg-white rounded-xl shadow p-5">
+        <div key={s.id} className="card p-5">
           <div className="flex gap-3">
             <input
-              className="w-16 border rounded px-2 py-1"
+              className="input input-sm w-16!"
               type="number"
               value={s.order_num}
               onChange={(e) => patch(s.id, { order_num: Number(e.target.value) })}
             />
             <input
-              className="flex-1 border rounded px-3 py-1.5 font-medium"
+              className="input flex-1"
               value={s.title}
               onChange={(e) => patch(s.id, { title: e.target.value })}
             />
           </div>
           <input
-            className="w-full border rounded px-3 py-1.5 mt-2 text-sm"
+            className="input mt-2 text-sm"
             placeholder="Описание"
             value={s.description}
             onChange={(e) => patch(s.id, { description: e.target.value })}
           />
           <div className="mt-3 flex gap-2">
-            <button onClick={() => update(s)} className="px-3 py-1 bg-sky-600 text-white rounded text-sm hover:bg-sky-700">
+            <button onClick={() => update(s)} className="btn-primary px-3! py-1! text-sm">
               Сохранить
             </button>
-            <button onClick={() => remove(s)} className="px-3 py-1 bg-red-100 text-red-700 rounded text-sm hover:bg-red-200">
+            <button onClick={() => remove(s)} className="btn-danger-ghost px-3! py-1! text-sm">
               Удалить
             </button>
           </div>
@@ -249,11 +247,11 @@ function MaterialsTab({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-xl shadow p-5 space-y-3">
+      <div className="card p-5 space-y-3">
         <h2 className="font-semibold">{editingId ? 'Редактирование материала' : 'Новый материал'}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <select
-            className="border rounded px-3 py-2"
+            className="input"
             value={form.section_id}
             onChange={(e) => setForm({ ...form, section_id: Number(e.target.value) })}
           >
@@ -265,7 +263,7 @@ function MaterialsTab({
             ))}
           </select>
           <select
-            className="border rounded px-3 py-2"
+            className="input"
             value={form.type}
             onChange={(e) => setForm({ ...form, type: e.target.value })}
           >
@@ -274,7 +272,7 @@ function MaterialsTab({
           </select>
         </div>
         <input
-          className="w-full border rounded px-3 py-2"
+          className="input"
           placeholder="Заголовок"
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
@@ -282,7 +280,7 @@ function MaterialsTab({
         <div>
           <label className="text-xs text-slate-500">Контент (Markdown)</label>
           <textarea
-            className="w-full border rounded px-3 py-2 font-mono text-sm"
+            className="input font-mono text-sm"
             rows={10}
             value={form.content}
             onChange={(e) => setForm({ ...form, content: e.target.value })}
@@ -292,22 +290,22 @@ function MaterialsTab({
           <label className="text-sm text-slate-600">Порядок:</label>
           <input
             type="number"
-            className="w-24 border rounded px-2 py-1"
+            className="input input-sm w-24!"
             value={form.order_num}
             onChange={(e) => setForm({ ...form, order_num: Number(e.target.value) })}
           />
-          <button onClick={save} className="px-4 py-1.5 bg-sky-600 text-white rounded hover:bg-sky-700">
+          <button onClick={save} className="btn-primary">
             {editingId ? 'Сохранить' : 'Добавить'}
           </button>
           {editingId && (
-            <button onClick={reset} className="px-4 py-1.5 bg-slate-200 rounded hover:bg-slate-300">
+            <button onClick={reset} className="btn-ghost">
               Отмена
             </button>
           )}
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow overflow-x-auto">
+      <div className="card overflow-x-auto">
         <table className="w-full min-w-max text-sm">
           <thead className="bg-slate-50 text-left">
             <tr>
@@ -431,11 +429,11 @@ function TestsTab({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-xl shadow p-5 space-y-3">
+      <div className="card p-5 space-y-3">
         <h2 className="font-semibold">Новый тест</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <select
-            className="border rounded px-3 py-2"
+            className="input"
             value={newTest.section_id}
             onChange={(e) => setNewTest({ ...newTest, section_id: Number(e.target.value) })}
           >
@@ -446,25 +444,25 @@ function TestsTab({
             ))}
           </select>
           <input
-            className="border rounded px-3 py-2"
+            className="input"
             placeholder="Название теста"
             value={newTest.title}
             onChange={(e) => setNewTest({ ...newTest, title: e.target.value })}
           />
           <input
             type="number"
-            className="border rounded px-3 py-2"
+            className="input"
             value={newTest.order_num}
             onChange={(e) => setNewTest({ ...newTest, order_num: Number(e.target.value) })}
             title="Порядок"
           />
         </div>
-        <button onClick={createTest} className="px-4 py-1.5 bg-sky-600 text-white rounded hover:bg-sky-700">
+        <button onClick={createTest} className="btn-primary">
           Создать (затем откройте для редактирования)
         </button>
       </div>
 
-      <div className="bg-white rounded-xl shadow overflow-x-auto">
+      <div className="card overflow-x-auto">
         <table className="w-full min-w-max text-sm">
           <thead className="bg-slate-50 text-left">
             <tr>
@@ -534,11 +532,11 @@ function TestEditor({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-xl shadow p-5 space-y-3">
+      <div className="card p-5 space-y-3">
         <h2 className="font-semibold">Настройки теста</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <select
-            className="border rounded px-3 py-2"
+            className="input"
             value={test.section_id}
             onChange={(e) => setTest({ ...test, section_id: Number(e.target.value) })}
           >
@@ -549,14 +547,14 @@ function TestEditor({
             ))}
           </select>
           <input
-            className="border rounded px-3 py-2"
+            className="input"
             value={test.title}
             onChange={(e) => setTest({ ...test, title: e.target.value })}
             placeholder="Название теста"
           />
           <input
             type="number"
-            className="border rounded px-3 py-2"
+            className="input"
             value={test.order_num}
             onChange={(e) => setTest({ ...test, order_num: Number(e.target.value) })}
             title="Порядок"
@@ -565,17 +563,17 @@ function TestEditor({
       </div>
 
       {test.questions.map((q, qi) => (
-        <div key={qi} className="bg-white rounded-xl shadow p-5 space-y-3">
+        <div key={qi} className="card p-5 space-y-3">
           <div className="flex gap-3 items-start">
             <span className="mt-2 font-bold text-slate-400">{qi + 1}.</span>
             <input
-              className="flex-1 border rounded px-3 py-2"
+              className="input flex-1"
               value={q.text}
               onChange={(e) => updateQuestion(qi, { text: e.target.value })}
               placeholder="Текст вопроса"
             />
             <select
-              className="border rounded px-2 py-2 text-sm"
+              className="input input-sm"
               value={q.type}
               onChange={(e) => updateQuestion(qi, { type: e.target.value as 'single' | 'multiple' })}
             >
@@ -600,7 +598,7 @@ function TestEditor({
                   title="Правильный ответ"
                 />
                 <input
-                  className="flex-1 border rounded px-3 py-1.5 text-sm"
+                  className="input flex-1 text-sm"
                   value={a.text}
                   onChange={(e) => updateAnswer(qi, ai, { text: e.target.value })}
                   placeholder="Вариант ответа"
@@ -640,14 +638,14 @@ function TestEditor({
               ],
             })
           }
-          className="px-4 py-2 bg-white border rounded hover:bg-slate-50"
+          className="btn-ghost"
         >
           + Вопрос
         </button>
-        <button onClick={onSave} className="px-6 py-2 bg-emerald-600 text-white rounded hover:bg-emerald-700">
+        <button onClick={onSave} className="btn-emerald px-6">
           Сохранить тест
         </button>
-        <button onClick={onCancel} className="px-4 py-2 bg-slate-200 rounded hover:bg-slate-300">
+        <button onClick={onCancel} className="btn-ghost">
           Назад
         </button>
       </div>
@@ -665,7 +663,7 @@ function AttemptsTab() {
   if (!attempts) return <div className="text-slate-500">Загрузка…</div>
 
   return (
-    <div className="bg-white rounded-xl shadow overflow-x-auto">
+    <div className="card overflow-x-auto">
       <table className="w-full min-w-max text-sm">
         <thead className="bg-slate-50 text-left">
           <tr>

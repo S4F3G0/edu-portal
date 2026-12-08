@@ -1,8 +1,57 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
 body {
-  @apply bg-slate-100 text-slate-900;
+  @apply bg-slate-100 text-slate-900 antialiased;
+}
+
+::selection {
+  @apply bg-sky-200 text-slate-900;
+}
+
+/* Общие элементы интерфейса */
+.card {
+  @apply bg-white rounded-2xl shadow-sm ring-1 ring-slate-200/70;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-colors cursor-pointer select-none disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+@utility btn-primary {
+  @apply btn bg-sky-600 text-white hover:bg-sky-700;
+}
+
+@utility btn-emerald {
+  @apply btn bg-emerald-600 text-white hover:bg-emerald-700;
+}
+
+@utility btn-ghost {
+  @apply btn bg-slate-100 text-slate-700 hover:bg-slate-200;
+}
+
+@utility btn-danger-ghost {
+  @apply btn bg-red-50 text-red-700 hover:bg-red-100;
+}
+
+@utility input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-200;
+}
+
+@utility input-sm {
+  @apply rounded-lg px-2 py-1 text-sm;
+}
+
+@utility chip {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+
+@utility page-title {
+  @apply text-2xl font-bold tracking-tight;
 }
 
 .prose {
@@ -11,10 +60,15 @@ body {
 
 .prose pre {
   overflow-x: auto;
+  border-radius: 0.75rem;
 }
 
 .prose table {
   display: block;
   max-width: 100%;
   overflow-x: auto;
+}
+
+.prose a {
+  @apply text-sky-700 hover:underline;
 }
